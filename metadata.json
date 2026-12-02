@@ -1,0 +1,8 @@
+{
+  "name": "Remix SaltForge — EVM Address Salt \u0026 CREATE2 Workbench",
+  "description": "Deterministic bytes32 salt generator, CreateX permissioned salt builder, and CREATE2 vanity address miner for Ethereum and EVM smart contracts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

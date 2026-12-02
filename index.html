@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        function isExtensionError(src, stack) {
+          return (
+            src.indexOf('chrome-extension://') === 0 ||
+            src.indexOf('moz-extension://') === 0 ||
+            stack.indexOf('chrome-extension://') !== -1 ||
+            stack.indexOf('moz-extension://') !== -1
+          );
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            var src = event && event.filename ? String(event.filename) : '';
+            var stack = event && event.error && event.error.stack ? String(event.error.stack) : '';
+            if (isExtensionError(src, stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event && event.reason ? event.reason : null;
+            var stack = reason && reason.stack ? String(reason.stack) : '';
+            if (isExtensionError('', stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaltForge — EVM Address Salt &amp; CREATE2 Workbench</title>
+    <meta name="description" content="Deterministic bytes32 salt generator, CreateX permissioned salt builder, and CREATE2 vanity address miner for Ethereum and EVM smart contracts." />
+    <meta property="og:title" content="SaltForge — EVM Address Salt &amp; CREATE2 Workbench" />
+    <meta property="og:description" content="Deterministic bytes32 salt generator, CreateX permissioned salt builder, and CREATE2 vanity address miner for Ethereum and EVM smart contracts." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
